@@ -10,7 +10,8 @@ Slayer Editor, com o patch e o script de compilação.*
 
 ## What the app ships
 
-Slayer Editor 4.0.5 to 5.0.0 ship the same files. Their SHA-256 sums are in [`BINARIES.sha256`](BINARIES.sha256).
+Slayer Editor has shipped the same files since 4.0.5; when one of them changes, this repository
+changes with it. Their SHA-256 sums are in [`BINARIES.sha256`](BINARIES.sha256).
 
 | File in the app | Component | License | arm64-v8a | x86_64 |
 |---|---|---|---|---|
