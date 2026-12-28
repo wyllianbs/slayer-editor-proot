@@ -16,7 +16,8 @@ When one of these files changes, this repository changes with it. Their SHA-256 
 | Slayer Editor | Source |
 |---|---|
 | 4.0.5 to 5.0.1 | tag [`app-5.0.1`](https://github.com/wyllianbs/slayer-editor-proot/tree/app-5.0.1) |
-| after 5.0.1 | this branch |
+| 5.0.2 | tag [`app-5.0.2`](https://github.com/wyllianbs/slayer-editor-proot/tree/app-5.0.2) |
+| after 5.0.2 | this branch, if these files changed; otherwise the latest tag |
 
 | File in the app | Component | License | arm64-v8a | x86_64 |
 |---|---|---|---|---|
