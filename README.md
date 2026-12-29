@@ -21,8 +21,8 @@ When one of these files changes, this repository changes with it. Their SHA-256 
 
 | File in the app | Component | License | arm64-v8a | x86_64 |
 |---|---|---|---|---|
-| `libproot.so` | PRoot 5.1.107.92 | GPL-2.0-or-later | **modified**, built by this repository | **modified**, built by this repository |
-| `libproot_loader.so` | PRoot 5.1.107.92 | GPL-2.0-or-later | built by this repository | built by this repository |
+| `libproot.so` | PRoot 5.1.107.106-4-g2977dee | GPL-2.0-or-later | built by this repository | **modified**, built by this repository |
+| `libproot_loader.so` | PRoot 5.1.107.106-4-g2977dee | GPL-2.0-or-later | built by this repository | built by this repository |
 | `libtalloc.so` | talloc 2.4.3 | LGPL-3.0-or-later | Termux package, unmodified | Termux package, unmodified |
 | `libandroid-shmem.so` | libandroid-shmem 0.7 | BSD-3-Clause | Termux package, unmodified | Termux package, unmodified |
 
@@ -30,17 +30,9 @@ Only the file names were changed: Android lets an app run only native files name
 
 ## What was modified
 
-Both patches are under the same license as PRoot (GPL-2.0-or-later).
-
-**`patches/slayer-uid32.patch`**, applied on 2026-12-26 to both builds. It is
-[termux/proot commit c1cd48d](https://github.com/termux/proot/commit/c1cd48d5b93166ce79098bd38256dda994653b6c),
-by Simon Schubert, unchanged; Termux ships it since 5.1.107.97. PRoot answered `getresuid` and
-`getresgid` with 16 bits. An app outside the device's main user (secondary user, work profile) has
-an ID above 65535, so `apt` got a wrong number and stopped with
-`Could not switch saved set-user-ID`: no language could be installed there.
-
-**`patches/slayer-android8-x86_64.patch`**, by Wyllian Bezerra da Silva, 2026-11-29. It changes only
-the x86_64 build, except for one missing `#include`, which arm64 also takes.
+**`patches/slayer-android8-x86_64.patch`**, by Wyllian Bezerra da Silva, 2026-11-29, adapted to this
+PRoot on 2026-12-29. It changes only the x86_64 build and is under the same license as PRoot
+(GPL-2.0-or-later). The arm64 build is Termux's code, unmodified.
 
 Android's seccomp filter for apps on x86_64 allows only the system calls its own C library uses.
 Debian's glibc still makes older ones, and PRoot answered them with `ENOSYS`: on Android 8, `apt`
@@ -48,15 +40,18 @@ failed with `realpath (38: Function not implemented)`. The patch makes PRoot res
 as its modern equivalent: `readlink`, `creat`, `mknod`, `epoll_create`, `inotify_init`, `eventfd`,
 `signalfd`, `alarm` and `futimesat`.
 
-The arm64 files used to be Termux's, unmodified. Termux builds them with
-`PROOT_WITH_LIBANDROID_SHMEM`, which only adds to the `--sysvipc` option; the app does not use that
-option, so this build leaves it out.
+Up to 5.0.2 the app also carried `slayer-uid32.patch`, for devices with more than one user. It was
+[termux/proot commit c1cd48d](https://github.com/termux/proot/commit/c1cd48d5b93166ce79098bd38256dda994653b6c),
+by Simon Schubert, which this PRoot already contains.
+
+Termux builds PRoot with `PROOT_WITH_LIBANDROID_SHMEM`, which only adds to the `--sysvipc` option;
+the app does not use that option, so this build leaves it out.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `sources/proot-5.1.107.92.zip` | PRoot, tag `v5.1.107.92` of [termux/proot](https://github.com/termux/proot) (commit `7266fb3e8516535682f5a9c8f3a7e70f6506eddb`) |
+| `sources/proot-5.1.107.106-4-g2977dee.zip` | PRoot, commit `2977dee280e8f58643c53b3eb3d93fdf98a668e8` of [termux/proot](https://github.com/termux/proot) (2026-12-28, four commits after tag `v5.1.107.106`) |
 | `sources/talloc-2.4.3.tar.gz` | talloc, from [samba.org](https://www.samba.org/ftp/talloc/) |
 | `sources/libandroid-shmem-0.7.tar.gz` | tag `v0.7` of [termux/libandroid-shmem](https://github.com/termux/libandroid-shmem) |
 | `patches/` | the changes to PRoot |
@@ -73,7 +68,7 @@ option, so this build leaves it out.
 ANDROID_NDK=/path/to/ndk/30.0.16248370 ./build.sh
 ```
 
-The result is in `work/out/`. On 2026-12-26 it was byte for byte the files in the app; the script
+The result is in `work/out/`. On 2026-12-29 it was byte for byte the files in the app; the script
 says whether yours is too.
 
 **Unmodified files**: clone termux-packages at the commit above and run, for example,

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Rebuilds the modified files Slayer Editor ships, libproot.so and libproot_loader.so, for
-# arm64-v8a and x86_64, from sources/proot-5.1.107.92.zip and patches/. No download:
+# Rebuilds the PRoot files Slayer Editor ships, libproot.so and libproot_loader.so, for
+# arm64-v8a and x86_64, from sources/proot-5.1.107.106-4-g2977dee.zip and patches/. No download:
 # everything is in this repository.
 #
 # Usage: ./build.sh [work dir]      (default: ./work; result in <work dir>/out)
@@ -23,20 +23,18 @@ tar xzf "$HERE/sources/talloc-2.4.3.tar.gz" talloc-2.4.3/talloc.h
 build() {
     local abi=$1 target=$2 out=$WORK/out/$1 src=$WORK/$1
     mkdir "$out" "$src"
-    unzip -q "$HERE/sources/proot-5.1.107.92.zip" -d "$src"
-    src=$src/proot-5.1.107.92
+    unzip -q "$HERE/sources/proot-5.1.107.106-4-g2977dee.zip" -d "$src"
+    src=$src/proot-2977dee
 
-    # proot names its version after `git describe`: a tagged commit plus an uncommitted
-    # patch gives "v5.1.107.92-dirty", as in the file the app ships.
+    # proot names its version after `git describe`: four commits after v5.1.107.106, plus
+    # "-dirty" where a patch is applied (x86_64), as in the files the app ships.
     git -C "$src" init -q
     git -C "$src" add -A
-    git -C "$src" -c user.name=build -c user.email=build@localhost -c commit.gpgsign=false commit -q -m "proot v5.1.107.92"
-    git -C "$src" -c tag.gpgsign=false tag v5.1.107.92
+    git -C "$src" -c user.name=build -c user.email=build@localhost -c commit.gpgsign=false commit -q -m "proot 2977dee"
+    git -C "$src" -c tag.gpgsign=false tag v5.1.107.106-4-g2977dee2
 
-    git -C "$src" apply "$HERE/patches/slayer-uid32.patch"
-    # arm64 only takes the #include that this NDK's compiler asks for.
-    local only=(); [ "$abi" = x86_64 ] || only=(--include='src/extension/ashmem_memfd/*')
-    git -C "$src" apply "${only[@]}" "$HERE/patches/slayer-android8-x86_64.patch"
+    # arm64 is Termux's code as it is.
+    [ "$abi" != x86_64 ] || git -C "$src" apply "$HERE/patches/slayer-android8-x86_64.patch"
 
     env CFLAGS="-O2 -D_FORTIFY_SOURCE=2 -fstack-protector-strong -I$WORK/talloc-2.4.3 -DARG_MAX=131072" \
         LDFLAGS="-L$HERE/libs/$abi -landroid-shmem -Wl,-z,max-page-size=16384 -Wl,-z,relro -Wl,-z,now" \
