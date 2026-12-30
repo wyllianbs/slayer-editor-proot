@@ -1,6 +1,6 @@
 #!/bin/bash
 # Rebuilds the PRoot files Slayer Editor ships, libproot.so and libproot_loader.so, for
-# arm64-v8a and x86_64, from sources/proot-5.1.107.106-4-g2977dee.zip and patches/. No download:
+# arm64-v8a and x86_64, from sources/proot-5.1.107.106-8-g38186ea.zip and patches/. No download:
 # everything is in this repository.
 #
 # Usage: ./build.sh [work dir]      (default: ./work; result in <work dir>/out)
@@ -23,15 +23,15 @@ tar xzf "$HERE/sources/talloc-2.4.3.tar.gz" talloc-2.4.3/talloc.h
 build() {
     local abi=$1 target=$2 out=$WORK/out/$1 src=$WORK/$1
     mkdir "$out" "$src"
-    unzip -q "$HERE/sources/proot-5.1.107.106-4-g2977dee.zip" -d "$src"
-    src=$src/proot-2977dee
+    unzip -q "$HERE/sources/proot-5.1.107.106-8-g38186ea.zip" -d "$src"
+    src=$src/proot-38186ea
 
-    # proot names its version after `git describe`: four commits after v5.1.107.106, plus
+    # proot names its version after `git describe`: eight commits after v5.1.107.106, plus
     # "-dirty" where a patch is applied (x86_64), as in the files the app ships.
     git -C "$src" init -q
     git -C "$src" add -A
-    git -C "$src" -c user.name=build -c user.email=build@localhost -c commit.gpgsign=false commit -q -m "proot 2977dee"
-    git -C "$src" -c tag.gpgsign=false tag v5.1.107.106-4-g2977dee2
+    git -C "$src" -c user.name=build -c user.email=build@localhost -c commit.gpgsign=false commit -q -m "proot 38186ea"
+    git -C "$src" -c tag.gpgsign=false tag v5.1.107.106-8-g38186ea7
 
     # arm64 is Termux's code as it is.
     [ "$abi" != x86_64 ] || git -C "$src" apply "$HERE/patches/slayer-android8-x86_64.patch"
