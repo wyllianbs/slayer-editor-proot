@@ -17,7 +17,8 @@ When one of these files changes, this repository changes with it. Their SHA-256 
 |---|---|
 | 4.0.5 to 5.0.1 | tag [`app-5.0.1`](https://github.com/wyllianbs/slayer-editor-proot/tree/app-5.0.1) |
 | 5.0.2 | tag [`app-5.0.2`](https://github.com/wyllianbs/slayer-editor-proot/tree/app-5.0.2) |
-| after 5.0.2 | this branch, if these files changed; otherwise the latest tag |
+| 5.0.3 | tag [`app-5.0.3`](https://github.com/wyllianbs/slayer-editor-proot/tree/app-5.0.3) |
+| after 5.0.3 | this branch, if these files changed; otherwise the latest tag |
 
 | File in the app | Component | License | arm64-v8a | x86_64 |
 |---|---|---|---|---|
@@ -51,7 +52,7 @@ the app does not use that option, so this build leaves it out.
 
 | Path | What it is |
 |---|---|
-| `sources/proot-5.1.107.106-8-g38186ea.zip` | PRoot, commit `38186ea7fbdd3b2dafdac8c60d441b4933694109` of [termux/proot](https://github.com/termux/proot) (2026-12-30, eight commits after tag `v5.1.107.106`) |
+| `sources/proot-5.1.107.106-8-g38186ea.zip` | PRoot, commit `38186ea7fbdd3b2dafdac8c60d441b4933694109` of [termux/proot](https://github.com/termux/proot) (2026-12-30, eight commits after tag `v5.1.107.106`; later released by Termux as tag `v5.1.107.107`) |
 | `sources/talloc-2.4.3.tar.gz` | talloc, from [samba.org](https://www.samba.org/ftp/talloc/) |
 | `sources/libandroid-shmem-0.7.tar.gz` | tag `v0.7` of [termux/libandroid-shmem](https://github.com/termux/libandroid-shmem) |
 | `patches/` | the changes to PRoot |
